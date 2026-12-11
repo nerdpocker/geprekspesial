@@ -12,8 +12,9 @@
 :root[data-theme=dark]{--out:#14231c}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+@supports(height:100dvh){html,body{height:100dvh}}
 body{background:var(--out);color:var(--ink);font:17px 'Patrick Hand',cursive;display:flex;justify-content:center}
-main{position:relative;width:100%;max-width:430px;height:100%;min-height:560px;display:flex;flex-direction:column;align-items:center;padding:14px;overflow:hidden;background:linear-gradient(90deg,var(--check) 50%,transparent 0) 0 0/56px 56px,linear-gradient(var(--check) 50%,transparent 0) 0 0/56px 56px,var(--cloth)}
+main{position:relative;width:100%;max-width:430px;height:100%;min-height:460px;display:flex;flex-direction:column;align-items:center;padding:14px 14px 64px;overflow:hidden;background:linear-gradient(90deg,var(--check) 50%,transparent 0) 0 0/56px 56px,linear-gradient(var(--check) 50%,transparent 0) 0 0/56px 56px,var(--cloth)}
 header{background:var(--paper);padding:6px 22px 8px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 3px 8px #6b3b0830}
 h1,h2{font-family:Caveat,cursive;margin:0;font-size:28px;line-height:1.1}
 #count{margin-top:8px;background:var(--paper);border-radius:20px;padding:2px 14px}
@@ -83,6 +84,8 @@ function piring(){
   $('hint').textContent=lengkap?'Cakep banget! Yuk, sajikan':'Sekarang kita plating, taruh satu-satu ya';
 }
 const S=document.getElementById('s'),$=id=>document.getElementById(id);
+$('title').textContent=`AYAM GEPREK SPESIAL`;
+$('sub').textContent=`dapur bersama ${DARI} dan ${UNTUK}`;
 const WARNA=[['#f3d3b4','#e6b995'],['#eebc62','#d99a3c'],['#d98a24','#a85a12']];
 let ayam=[0,1,2,3,4,5].map(i=>({i,m:0,habis:false})),aktif=null,pukul=0,makan=0;
 
