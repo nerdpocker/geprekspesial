@@ -77,7 +77,7 @@ function piring(){
   for(let i=0;i<9;i++){const x=76+i*23,y=222-i*11;h+=`<path d="M${x} ${y}q0-38 22-68M${x} ${y}q34 8 56 36" stroke="#a9d46a" stroke-width="1.5" fill="none" opacity=".45"/>`}
   [4,0,3,1,2,5].forEach(k=>{if(saji.includes(k))h+=`<g transform="translate(${168+BAHAN[k][1]} ${180+BAHAN[k][2]})"><g class="${saji[saji.length-1]==k?'bam':''}">${isiBahan(k)}</g></g>`});
   if(saji.includes(1))h+='<g class="uap" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"><path d="M190 116q-14-14 0-28M222 108q14-14 0-30M250 120q-12-12 0-26"/></g>';
-  if(lengkap)h+=tombol('data-saji="1"',`Sajikan`,`<rect x="70" y="358" width="220" height="52" rx="26" fill="#8d2411"/><rect class="skin" x="70" y="352" width="220" height="52" rx="26" fill="#c93a20"/><text x="180" y="385" text-anchor="middle" font-size="21" fill="#fff">Sajikan buat ${UNTUK} ♥</text>`);
+  if(lengkap)h+=tombol('data-saji="1"',`Sajikan`,`<rect x="70" y="358" width="220" height="52" rx="26" fill="#8d2411"/><rect class="skin" x="70" y="352" width="220" height="52" rx="26" fill="#c93a20"/><text x="180" y="385" text-anchor="middle" font-size="21" fill="#fff">Sajikan</text>`);
   else BAHAN.forEach((b,k)=>{if(!saji.includes(k))h+=tombol(`data-p="${k}"`,`Taruh ${b[0]}`,`<g transform="translate(${64+k%3*116} ${356+Math.floor(k/3)*58})"><rect x="-54" y="-21" width="108" height="48" rx="18" fill="#d9a64e"/><rect class="skin" x="-54" y="-24" width="108" height="48" rx="18" fill="#fff8ea"/><text y="6" text-anchor="middle" font-size="17" fill="#4a2410">+ ${b[0]}</text></g>`)});
   S.innerHTML=h;
   $('count').textContent=`Plating ${saji.length}/${BAHAN.length}`;
