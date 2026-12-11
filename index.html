@@ -148,7 +148,7 @@ function kartu(html,cls,aksi){
   const b=c.querySelector('button');b.onclick=()=>{$('veil').hidden=true;aksi()};b.focus({preventScroll:true});c.scrollTop=0;
 }
 function surat(){
-  kartu(`<h2>Geprek tengah malam ${UNTUK}</h2><p>Hai ${UNTUK},<br>${SURAT}</p><p style="text-align:right">Sayang kamu,<br>${DARI} ♥</p><button>Masak lagi</button>`,'letter',()=>{ayam.forEach(a=>{a.m=0;a.habis=false});makan=0;saji=null;gambar()});
+  kartu(`<h2></h2><p>Hai sayangku ${UNTUK},<br>${SURAT}</p><p style="text-align:right">Forever yours,<br>${DARI} ♥</p><button>Masak lagi</button>`,'letter',()=>{ayam.forEach(a=>{a.m=0;a.habis=false});makan=0;saji=null;gambar()});
 }
 function aksi(el){
   if(el.dataset.saji){surat();return}
