@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayam geprek tengah malam</title>
+<meta name="claude:search" content="Kartu ucapan interaktif bertema ayam geprek. Goreng ayam, ulek di cobek, buka pesan rahasia, lalu baca suratnya. Bergaya ilustrasi di atas taplak kotak-kotak kuning.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2410;--paper:#fff8ea;--sambal:#c93a20;--cloth:#fbf0d2;--check:rgba(232,164,28,.38);--out:#e9dcc0;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--out:#14231c}}
+:root[data-theme=dark]{--out:#14231c}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--out);color:var(--ink);font:17px 'Patrick Hand',cursive;display:flex;justify-content:center}
+main{position:relative;width:100%;max-width:430px;height:100%;min-height:560px;display:flex;flex-direction:column;align-items:center;padding:14px;overflow:hidden;background:linear-gradient(90deg,var(--check) 50%,transparent 0) 0 0/56px 56px,linear-gradient(var(--check) 50%,transparent 0) 0 0/56px 56px,var(--cloth)}
+header{background:var(--paper);padding:6px 22px 8px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 3px 8px #6b3b0830}
+h1,h2{font-family:Caveat,cursive;margin:0;font-size:28px;line-height:1.1}
+#count{margin-top:8px;background:var(--paper);border-radius:20px;padding:2px 14px}
+svg{flex:1;min-height:0;width:100%;touch-action:manipulation}
+[role=button]{cursor:pointer;outline:none}
+[role=button]:focus-visible .skin{stroke:#1d5fd1;stroke-width:4}
+#hint{background:var(--ink);color:#fff8ea;border-radius:30px;padding:9px 18px;text-align:center;margin-bottom:6px}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:#3a1c0855;z-index:2}
+.veil[hidden]{display:none}
+.veil:not([hidden]) .card{animation:muncul .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes muncul{from{opacity:0;transform:scale(.8) translateY(30px)}}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 25% 15%,#fff5 0,transparent 45%),radial-gradient(circle at 80% 90%,#7a3d0840,transparent 60%)}
+header::before{content:"";position:absolute;width:70px;height:18px;top:-9px;left:calc(50% - 35px);background:#e9c46acc;transform:rotate(3deg)}
+header{position:relative}
+.card{background:var(--paper);border-radius:22px;padding:22px;text-align:center;width:100%;max-height:100%;overflow:auto;box-shadow:0 12px 30px #3a1c0855}
+.card p{font:700 27px/1.15 Caveat,cursive;margin:10px 0 16px}
+.letter{border-radius:6px;text-align:left;background:repeating-linear-gradient(var(--paper) 0 29px,#e6d3b3 29px 30px)}
+.letter h2{text-align:center;margin-bottom:12px}
+.letter p{font:600 22px/30px Caveat,cursive;margin:0 0 30px}
+button{font:19px 'Patrick Hand',cursive;background:var(--sambal);color:#fff;border:0;border-bottom:4px solid #8d2411;border-radius:30px;padding:8px 24px;cursor:pointer;display:block;margin:0 auto}
+button:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
+.pop{animation:pop .3s}
+.bam{animation:bam .35s}
+@keyframes pop{40%{transform:translateY(-10px) scaleY(.7)}}
+@keyframes bam{0%{transform:translate(55px,-90px)}55%{transform:translate(0,12px)}}
+.uap{animation:uap 2.4s ease-in-out infinite}
+@keyframes uap{50%{opacity:.2;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><div id="sub"></div></header>
+<div id="count" aria-live="polite"></div>
+<svg id="s" viewBox="0 0 360 440" aria-label="Dapur ayam geprek"></svg>
+<div id="hint" aria-live="polite"></div>
+<div class="veil" id="veil" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+</main>
+<script>
+const DARI='Jim', UNTUK='Mai';
+const PESAN=['Ketawamu itu suara favoritku.','Kamu bikin hari yang pedas jadi enak dijalani.','Aku suka caramu bilang “dikit lagi” padahal masih banyak.','Kalau kamu capek, aku mau jadi es teh manismu.','Aku bangga sama kamu, lebih sering daripada yang kuucapkan.','Potongan terakhir selalu buat kamu.'];
+const SURAT=`Aku masih ingat malam hujan itu, waktu kita makan ayam geprek berdua di warung tenda, kepedasan sambil ketawa dan rebutan es teh. Setiap potong tadi isinya hal yang jarang aku ucapkan keras-keras. Dimakan pelan-pelan ya, aku masaknya pakai sepenuh hati.`;
+const S=document.getElementById('s'),$=id=>document.getElementById(id);
+$('title').textContent=`Geprek tengah malam ${UNTUK}`;
+$('sub').textContent=`dimasak ${DARI} buat ${UNTUK}`;
+const WARNA=[['#f3d3b4','#e6b995'],['#eebc62','#d99a3c'],['#d98a24','#a85a12']];
+let ayam=[0,1,2,3,4,5].map(i=>({i,m:0,habis:false})),aktif=null,pukul=0,makan=0;
+
+function potong(seed,m){
+  let r=seed*97+13,acak=()=>(r=(r*131+7)%1009)/1009,p=[];
+  for(let k=0;k<18;k++){const a=k/18*6.283,d=30+acak()*9;p.push([Math.cos(a)*d*1.12,Math.sin(a)*d*.88])}
+  let d='M'+p[0];
+  p.forEach((q,k)=>{const n=p[(k+1)%18];d+=`Q${(q[0]+n[0])*.58},${(q[1]+n[1])*.58} ${n}`});
+  let h=`<ellipse cx="4" cy="12" rx="42" ry="31" fill="#2a1004" opacity=".3"/><g filter="url(#kriuk)"><path class="skin" d="${d}Z" fill="url(#g${m})" stroke="${WARNA[m][1]}" stroke-width="3"/>`;
+  for(let k=0;k<22;k++){const x=acak()*52-26,y=acak()*38-19;
+    h+=`<circle cx="${x}" cy="${y}" r="${1.5+acak()*3.5}" fill="${WARNA[m][1]}" opacity=".55"/>`;
+    if(m&&k%3==0)h+=`<circle cx="${x-2}" cy="${y-3}" r="2.4" fill="#ffe9ae"/>`}
+  h+='</g>';
+  if(m==2)h+='<path d="M-22-12q10-13 26-13" stroke="#fff6cf" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>';
+  return h;
+}
+function sambal(){
+  let h='<path d="M-34-6Q-30-30-4-24Q22-34 34-8Q40 16 12 18Q-6 32-22 16Q-42 14-34-6Z" fill="#c4301a" opacity=".93"/>';
+  for(let k=0;k<26;k++){const x=(k*37)%56-28,y=(k*23)%34-17;
+    h+=k%3?`<circle cx="${x}" cy="${y}" r="2" fill="#f6c65a"/>`:`<path d="M${x} ${y}q8-6 12 2" stroke="#8e160c" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+  return h;
+}
+const hias=`<g transform="translate(58 392)"><circle r="34" fill="#fff" stroke="#c9b99a" stroke-width="3"/><circle r="24" fill="#b92d18"/><path d="M-10 2q10-14 22-4M-12 10q10 4 20-2" stroke="#f08a3c" stroke-width="4" fill="none"/></g>
+<g transform="translate(180 400)" fill="#cfe59a" stroke="#4f8a2b" stroke-width="5"><circle cx="-22" r="18"/><circle cx="8" cy="8" r="18"/><path d="M24-4q30-30 38 2q-20 20-38-2" fill="#5d9c35"/></g>
+<g transform="translate(304 394)"><path d="M-36 8a36 28 0 0 0 72 0z" fill="#b9783c"/><path d="M-34 8Q-30-30 0-30T34 8Z" fill="#fffdf4" stroke="#e5dcc2" stroke-width="3"/></g>`;
+const tombol=(attr,label,isi)=>`<g ${attr} role="button" tabindex="0" aria-label="${label}">${isi}</g>`;
+
+const grad=(id,a,b,c)=>`<radialGradient id="${id}" cx=".35" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const defs='<defs>'+grad('g0','#fff0dd','#f1cfae','#d49f7c')+grad('g1','#ffe29a','#e9ad4a','#bd741f')+grad('g2','#ffc650','#d9801c','#8a3d08')+grad('minyak','#ffd65c','#dc9318','#8f5208')+grad('batu','#a8a29a','#77716b','#47423e')+'<filter id="kriuk" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+function gelembung(n,rx,ry){let h='<g fill="#ffeaa0" stroke="#fff8d8" pointer-events="none">';for(let k=0;k<n;k++){const a=k*2.4;h+=`<circle class="uap" style="animation-delay:-${k%7*.3}s" cx="${Math.cos(a)*(rx+k%3*5)}" cy="${Math.sin(a)*(ry+k%4*3)}" r="${2+k%3}"/>`}return h+'</g>'}
+function gambar(){
+  let h=defs+hias;
+  if(aktif===null){
+    h+=`<g fill="#8a5426"><rect x="-2" y="153" width="40" height="30" rx="13"/><rect x="322" y="153" width="40" height="30" rx="13"/></g><ellipse cx="180" cy="168" rx="158" ry="168" fill="#2b2320"/><ellipse cx="180" cy="168" rx="142" ry="152" fill="url(#minyak)" stroke="#6a574b" stroke-width="6"/><path d="M52 110Q78 52 140 32" stroke="#fff3c4" stroke-width="9" stroke-linecap="round" fill="none" opacity=".45"/>`;
+    ayam.forEach(a=>{if(a.habis)return;const x=a.i%2?244:116,y=76+Math.floor(a.i/2)*92;
+      h+=`<g transform="translate(${x} ${y})">${gelembung(14,40,31)}${tombol(`data-a="${a.i}"`,`Ayam ${a.i+1}, ${a.m<2?'balik':'angkat'}`,`<g class="isi">${potong(a.i,a.m)}</g>`)}</g>`});
+  }else{
+    const t=[1,1.18,1.34,1.5][pukul];
+    h+=`<ellipse cx="180" cy="196" rx="160" ry="142" fill="#55504c"/><ellipse cx="180" cy="184" rx="138" ry="116" fill="url(#batu)" stroke="#a39c93" stroke-width="9"/>`;
+    for(let k=0;k<90;k++){const a=k*2.4,d=Math.sqrt(k/90);h+=`<circle cx="${180+Math.cos(a)*d*128}" cy="${184+Math.sin(a)*d*106}" r="${1+k%3*.7}" fill="${k%2?'#2f2b28':'#c9c2b8'}" opacity=".45"/>`}
+    h+=tombol('data-g="1"','Geprek ayam',`<g transform="translate(180 188) scale(${t*1.55} ${t*1.3})">${potong(aktif,2)}${pukul?'<path d="M-24-6l14 6-4 12M4-20l-2 14 16 8" stroke="#fff0bd" stroke-width="3" fill="none"/>':''}${pukul==3?sambal():''}</g>`);
+    h+=`<g transform="translate(262 100) rotate(40)" pointer-events="none"><g class="${pukul?'bam':''}"><rect x="-19" y="-80" width="38" height="125" rx="19" fill="#645d57" stroke="#3f3a36" stroke-width="3"/><ellipse cy="36" rx="30" ry="27" fill="#6f6861" stroke="#3f3a36" stroke-width="3"/></g></g>`;
+  }
+  h+='<g class="uap" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65" pointer-events="none"><path d="M140 40q-14-14 0-28M185 36q14-14 0-30M228 42q-12-12 0-26"/></g>';
+  S.innerHTML=h;
+  $('count').innerHTML=[0,1,2,3,4,5].map(k=>`<span style="opacity:${k<makan?1:.25}">🍗</span>`).join('')+` ${makan}/6`;
+  $('hint').textContent=aktif!==null?(pukul<3?`Ketuk untuk geprek (${pukul}/3)`:'Mantap, sambalnya nempel!'):ayam.some(a=>!a.habis&&a.m==2)?'Keemasan! Ketuk untuk diangkat ke cobek':'Ketuk tiap ayam untuk membaliknya';
+}
+function kartu(html,cls,aksi){
+  const c=$('card');c.className='card '+cls;c.innerHTML=html;$('veil').hidden=false;
+  if(!cls)c.insertAdjacentHTML('afterbegin',`<svg viewBox="-55 -42 110 84" style="height:110px;flex:none" aria-hidden="true">${potong(aktif,2)}${sambal()}</svg>`);
+  const b=c.querySelector('button');b.onclick=()=>{$('veil').hidden=true;aksi()};b.focus({preventScroll:true});c.scrollTop=0;
+}
+function surat(){
+  kartu(`<h2>Geprek tengah malam ${UNTUK}</h2><p>Buat ${UNTUK},<br>${SURAT}</p><p style="text-align:right">— ${DARI}</p><button>Masak lagi</button>`,'letter',()=>{ayam.forEach(a=>{a.m=0;a.habis=false});makan=0;gambar()});
+}
+function aksi(el){
+  if(el.dataset.a){
+    const a=ayam[el.dataset.a];
+    if(a.m<2){a.m++;gambar();const n=S.querySelector(`[data-a="${a.i}"]`);n.querySelector('.isi').classList.add('pop');n.focus({preventScroll:true})}
+    else{aktif=a.i;pukul=0;gambar()}
+  }else if(pukul<3){
+    pukul++;gambar();if(navigator.vibrate)navigator.vibrate(40);
+    if(pukul<3){S.querySelector('[data-g]').focus({preventScroll:true});return}
+    setTimeout(()=>kartu(`<div>Pesan rahasia ${makan+1} dari 6</div><p>${PESAN[makan]}</p><button>${makan<5?'Nyam, lanjut':'Buka suratnya'}</button>`,'',()=>{ayam[aktif].habis=true;aktif=null;makan++;gambar();if(makan==6)surat()}),700);
+  }
+}
+S.addEventListener('click',e=>{const el=e.target.closest('[role=button]');if(el)aksi(el)});
+S.addEventListener('keydown',e=>{const el=e.target.closest('[role=button]');if(el&&(e.key=='Enter'||e.key==' ')){e.preventDefault();aksi(el)}});
+gambar();
+</script>
+</body>
+</html>
