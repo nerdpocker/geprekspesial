@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayam geprek tengah malam</title>
-<meta name="claude:search" content="Kartu ucapan interaktif bertema ayam geprek. Goreng ayam, ulek di cobek, buka pesan rahasia, lalu baca suratnya. Bergaya ilustrasi di atas taplak kotak-kotak kuning.">
+<title>ayam geprek spesial/title>
+<meta name="claude:search" content="kartu ucapan interaktif bertema ayam geprek. Goreng ayam, geprek di cobek, tata di piring, lalu baca suratnya. bergaya ilustrasi di atas taplak kotak-kotak kuning.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2410;--paper:#fff8ea;--sambal:#c93a20;--cloth:#fbf0d2;--check:rgba(232,164,28,.38);--out:#e9dcc0;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -48,14 +48,40 @@ button:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
 <main>
 <header><h1 id="title"></h1><div id="sub"></div></header>
 <div id="count" aria-live="polite"></div>
-<svg id="s" viewBox="0 0 360 440" aria-label="Dapur ayam geprek"></svg>
+<svg id="s" viewBox="0 0 360 440" aria-label="dapur ayam geprek"></svg>
 <div id="hint" aria-live="polite"></div>
 <div class="veil" id="veil" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 </main>
 <script>
-const DARI='Jim', UNTUK='Mai';
-const PESAN=['Ketawamu itu suara favoritku.','Kamu bikin hari yang pedas jadi enak dijalani.','Aku suka caramu bilang “dikit lagi” padahal masih banyak.','Kalau kamu capek, aku mau jadi es teh manismu.','Aku bangga sama kamu, lebih sering daripada yang kuucapkan.','Potongan terakhir selalu buat kamu.'];
-const SURAT=`Aku masih ingat malam hujan itu, waktu kita makan ayam geprek berdua di warung tenda, kepedasan sambil ketawa dan rebutan es teh. Setiap potong tadi isinya hal yang jarang aku ucapkan keras-keras. Dimakan pelan-pelan ya, aku masaknya pakai sepenuh hati.`;
+const DARI='Anraki', UNTUK='Saelvyn';
+const SURAT=`Katanya kamu suka banget ayam geprek, jadi aku kepikiran buat bikin sesuatu yang berhubungan sama makanan kesukaan kamu. Emang bukan ayam geprek beneran yang bisa kamu makan, tapi aku harap ini bisa jadi hiburan kecil buat kamu. Jadi, kalo suatu saat kamu lagi bosen, kamu bisa mampir ke sini dan main sebentar.`;
+let saji=null;
+const BAHAN=[['Nasi anget',-52,-8],['Ayam geprek',44,-16],['Sambal',48,62],['Timun',-52,60],['Kemangi',0,-76],['Es teh manis',154,-124]];
+function daun(x,y,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0Q-17-18 0-40Q17-18 0 0Z" fill="url(#hijau)"/><path d="M0 0V-32M0-14l-8-8M0-14l8-8" stroke="#b5dc7c" stroke-width="1.3" fill="none"/></g>`}
+function isiBahan(k){
+  if(k==0){let h='<ellipse cx="4" cy="24" rx="50" ry="17" fill="#173a0c" opacity=".3"/><g filter="url(#kriuk)"><path d="M-48 20Q-50-38 0-40T48 20Q0 44-48 20Z" fill="url(#nasi)"/></g>';
+    for(let i=0;i<40;i++){const a=i*2.4,d=Math.sqrt(i/40);h+=`<ellipse transform="translate(${Math.cos(a)*d*38} ${Math.sin(a)*d*25-4}) rotate(${i*47})" rx="4.5" ry="2.2" fill="#fff" stroke="#ddd0aa" stroke-width=".8"/>`}
+    return h+'<path d="M-6-28l5 3M4-26l4-4M0-22l6 1" stroke="#8a5426" stroke-width="3" stroke-linecap="round"/>'}
+  if(k==1)return `<g transform="scale(1.45 1.28)">${potong(2,2)}<g transform="scale(.9)">${sambal()}</g></g>`+daun(34,-22,50);
+  if(k==2)return `<ellipse cx="3" cy="9" rx="40" ry="34" fill="#173a0c" opacity=".35"/><circle r="38" fill="url(#batu)"/><circle r="29" fill="#3a3431"/><g transform="scale(.72)">${sambal()}</g>`+cabai(8,-8,-25);
+  if(k==3)return [[-24,-6],[2,10],[26,-4]].map(([x,y])=>{let h=`<g transform="translate(${x} ${y})"><ellipse cx="2" cy="5" rx="22" ry="19" fill="#173a0c" opacity=".3"/><circle r="21" fill="#e6f5bd" stroke="#3f7a24" stroke-width="4"/><circle r="11" fill="#d3ea9c"/>`;for(let i=0;i<9;i++){const a=i*.7;h+=`<ellipse cx="${Math.cos(a)*7}" cy="${Math.sin(a)*7}" rx="2.4" ry="1.6" fill="#fbffe9"/>`}return h+'</g>'}).join('');
+  if(k==4)return [-75,-45,-12,18,50,80].map((r,i)=>daun((i-2.5)*6,16,r)).join('');
+  return '<ellipse cx="3" cy="48" rx="31" ry="9" fill="#5a2c08" opacity=".28"/><path d="M-27-38H27L19 44Q0 52-19 44Z" fill="#fff" opacity=".7"/><path d="M-23-26H23L16 41Q0 47-16 41Z" fill="url(#teh)"/><g fill="#fff" opacity=".55"><rect x="-16" y="-22" width="18" height="18" rx="4" transform="rotate(-12)"/><rect x="0" y="-8" width="16" height="16" rx="4" transform="rotate(14)"/></g><ellipse cy="-38" rx="27" ry="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M4-4L22-68" stroke="#c93a20" stroke-width="6" stroke-linecap="round"/><path d="M-18-24L-13 32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
+}
+function piring(){
+  const lengkap=saji.length==BAHAN.length;
+  let h=defs+'<ellipse cx="174" cy="196" rx="150" ry="144" fill="#5a2c08" opacity=".25"/><ellipse cx="168" cy="180" rx="150" ry="144" fill="url(#kayu)"/>';
+  for(let i=0;i<56;i++){const a=i/56*6.283;h+=`<ellipse transform="translate(${168+Math.cos(a)*142} ${180+Math.sin(a)*136}) rotate(${i/56*360+35})" rx="11" ry="5" fill="${i%2?'#e0ab5c':'#a86c28'}"/>`}
+  h+='<ellipse cx="168" cy="180" rx="132" ry="126" fill="#b9823a"/><path filter="url(#kriuk)" d="M42 150Q70 62 168 58Q268 62 296 164Q292 270 196 300Q82 308 46 224Z" fill="url(#hijau)"/><path d="M52 236Q150 190 286 122" stroke="#a9d46a" stroke-width="5" fill="none"/>';
+  for(let i=0;i<9;i++){const x=76+i*23,y=222-i*11;h+=`<path d="M${x} ${y}q0-38 22-68M${x} ${y}q34 8 56 36" stroke="#a9d46a" stroke-width="1.5" fill="none" opacity=".45"/>`}
+  [4,0,3,1,2,5].forEach(k=>{if(saji.includes(k))h+=`<g transform="translate(${168+BAHAN[k][1]} ${180+BAHAN[k][2]})"><g class="${saji[saji.length-1]==k?'bam':''}">${isiBahan(k)}</g></g>`});
+  if(saji.includes(1))h+='<g class="uap" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"><path d="M190 116q-14-14 0-28M222 108q14-14 0-30M250 120q-12-12 0-26"/></g>';
+  if(lengkap)h+=tombol('data-saji="1"',`Sajikan buat ${UNTUK}`,`<rect x="70" y="358" width="220" height="52" rx="26" fill="#8d2411"/><rect class="skin" x="70" y="352" width="220" height="52" rx="26" fill="#c93a20"/><text x="180" y="385" text-anchor="middle" font-size="21" fill="#fff">Sajikan buat ${UNTUK} ♥</text>`);
+  else BAHAN.forEach((b,k)=>{if(!saji.includes(k))h+=tombol(`data-p="${k}"`,`Taruh ${b[0]}`,`<g transform="translate(${64+k%3*116} ${356+Math.floor(k/3)*58})"><rect x="-54" y="-21" width="108" height="48" rx="18" fill="#d9a64e"/><rect class="skin" x="-54" y="-24" width="108" height="48" rx="18" fill="#fff8ea"/><text y="6" text-anchor="middle" font-size="17" fill="#4a2410">+ ${b[0]}</text></g>`)});
+  S.innerHTML=h;
+  $('count').textContent=`Plating ${saji.length}/${BAHAN.length}`;
+  $('hint').textContent=lengkap?'Cakep banget! Yuk, sajikan':'Sekarang kita plating, taruh satu-satu ya';
+}
 const S=document.getElementById('s'),$=id=>document.getElementById(id);
 $('title').textContent=`Geprek tengah malam ${UNTUK}`;
 $('sub').textContent=`dimasak ${DARI} buat ${UNTUK}`;
@@ -76,46 +102,56 @@ function potong(seed,m){
   return h;
 }
 function sambal(){
-  let h='<path d="M-34-6Q-30-30-4-24Q22-34 34-8Q40 16 12 18Q-6 32-22 16Q-42 14-34-6Z" fill="#c4301a" opacity=".93"/>';
-  for(let k=0;k<26;k++){const x=(k*37)%56-28,y=(k*23)%34-17;
-    h+=k%3?`<circle cx="${x}" cy="${y}" r="2" fill="#f6c65a"/>`:`<path d="M${x} ${y}q8-6 12 2" stroke="#8e160c" stroke-width="4" fill="none" stroke-linecap="round"/>`}
-  return h;
+  let h='<path d="M-34-6Q-30-30-4-24Q22-34 34-8Q42 14 12 19Q-6 32-22 17Q-44 14-34-6Z" fill="url(#cabe)"/>';
+  for(let k=0;k<12;k++){const x=(k*37)%52-26,y=(k*23)%32-17;h+=`<path d="M${x} ${y}q7-7 13 1q-6 5-13-1" fill="${k%3?'#e4431f':'#8e1408'}"/>`}
+  for(let k=0;k<20;k++)h+=`<ellipse cx="${(k*29)%58-29}" cy="${(k*17)%36-18}" rx="2.2" ry="1.6" fill="#ffd978"/>`;
+  return h+'<path d="M-22-12q10-10 24-8M12 6q8 0 12-6" stroke="#ffd0b8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>';
+}
+const cabai=(x,y,r,c='url(#cabe)')=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-24-4Q0-12 28 8Q2 12-24 6Q-30 1-24-4Z" fill="${c}"/><path d="M-26 1q-9 0-11-9" stroke="#3f7a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-16-3Q0-6 14 2" stroke="#fff" stroke-width="2" fill="none" opacity=".45"/></g>`;
+const bawang=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-17Q20-4 13 9Q0 19-13 9Q-20-4 0-17Z" fill="#b8577a"/><path d="M0-14Q-10 2-3 14M0-14Q10 2 4 14" stroke="#f2c4d4" stroke-width="1.5" fill="none"/></g>`;
+function cobek(){
+  const t=[1,1.18,1.34,1.48][pukul];
+  let h='<ellipse cx="180" cy="238" rx="172" ry="150" fill="#3a1c08" opacity=".22"/><ellipse cx="180" cy="220" rx="170" ry="152" fill="url(#kayu)"/>';
+  for(let r=40;r<165;r+=22)h+=`<ellipse cx="176" cy="226" rx="${r}" ry="${r*.89}" fill="none" stroke="#7a4a1e" opacity=".22" stroke-width="2"/>`;
+  h+='<ellipse cx="180" cy="226" rx="156" ry="134" fill="#2c2825"/><ellipse cx="180" cy="208" rx="156" ry="134" fill="url(#batu)"/><ellipse cx="180" cy="210" rx="129" ry="107" fill="url(#dalam)" stroke="#bab3a8" stroke-width="3"/>';
+  for(let k=0;k<170;k++){const a=k*2.4,d=Math.sqrt(k/170);h+=`<circle cx="${180+Math.cos(a)*d*150}" cy="${209+Math.sin(a)*d*128}" r="${.8+k%4*.6}" fill="${k%3?'#1f1c1a':'#d5cec2'}" opacity=".38"/>`}
+  let isi=`<g transform="translate(180 214) scale(${t*1.55} ${t*1.3})">${potong(aktif,2)}${pukul?'<path d="M-24-6l14 6-4 12M4-20l-2 14 16 8" stroke="#ffefb4" stroke-width="3" fill="none"/>':''}${pukul==3?sambal():''}</g>`;
+  h+=tombol('data-g="1"','Geprek ayam','<ellipse class="skin" cx="180" cy="210" rx="129" ry="107" fill="transparent"/>'+cabai(100,262,25)+cabai(250,268,-30)+cabai(112,160,-50,'#5d9c35')+bawang(262,168)+bawang(160,296)+isi);
+  if(pukul)for(let k=0;k<pukul*7;k++){const a=k*2.4;h+=`<circle cx="${180+Math.cos(a)*(88+k%4*8)}" cy="${214+Math.sin(a)*(66+k%3*8)}" r="${2+k%3}" fill="${k%3?'#f0a62c':'#c93a20'}"/>`}
+  return h+`<g transform="translate(272 106) rotate(40)" pointer-events="none"><g class="${pukul?'bam':''}"><path d="M-13-92Q0-102 13-92L24 22Q36 56 0 64Q-36 56-24 22Z" fill="url(#batu)" stroke="#3f3a36" stroke-width="3"/><path d="M-6-84L-13 26" stroke="#e8e2d8" stroke-width="6" stroke-linecap="round" opacity=".4"/></g></g>`;
 }
 const hias=`<g transform="translate(58 392)"><circle r="34" fill="#fff" stroke="#c9b99a" stroke-width="3"/><circle r="24" fill="#b92d18"/><path d="M-10 2q10-14 22-4M-12 10q10 4 20-2" stroke="#f08a3c" stroke-width="4" fill="none"/></g>
 <g transform="translate(180 400)" fill="#cfe59a" stroke="#4f8a2b" stroke-width="5"><circle cx="-22" r="18"/><circle cx="8" cy="8" r="18"/><path d="M24-4q30-30 38 2q-20 20-38-2" fill="#5d9c35"/></g>
 <g transform="translate(304 394)"><path d="M-36 8a36 28 0 0 0 72 0z" fill="#b9783c"/><path d="M-34 8Q-30-30 0-30T34 8Z" fill="#fffdf4" stroke="#e5dcc2" stroke-width="3"/></g>`;
 const tombol=(attr,label,isi)=>`<g ${attr} role="button" tabindex="0" aria-label="${label}">${isi}</g>`;
-
 const grad=(id,a,b,c)=>`<radialGradient id="${id}" cx=".35" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-const defs='<defs>'+grad('g0','#fff0dd','#f1cfae','#d49f7c')+grad('g1','#ffe29a','#e9ad4a','#bd741f')+grad('g2','#ffc650','#d9801c','#8a3d08')+grad('minyak','#ffd65c','#dc9318','#8f5208')+grad('batu','#a8a29a','#77716b','#47423e')+'<filter id="kriuk" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+const defs='<defs>'+grad('g0','#fff0dd','#f1cfae','#d49f7c')+grad('g1','#ffe29a','#e9ad4a','#bd741f')+grad('g2','#ffc650','#d9801c','#8a3d08')+grad('minyak','#ffd65c','#dc9318','#8f5208')+grad('batu','#a8a29a','#77716b','#47423e')+grad('dalam','#5a534e','#77706a','#9a938a')+grad('kayu','#e6b66c','#c98f45','#8f5a22')+grad('cabe','#ff6a35','#cf2c14','#8a1206')+grad('hijau','#8cc94a','#4f8f2a','#2b5c17')+grad('nasi','#ffffff','#fdf8e6','#e4d7ae')+grad('teh','#e8a040','#b4611a','#723508')+'<filter id="kriuk" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
 function gelembung(n,rx,ry){let h='<g fill="#ffeaa0" stroke="#fff8d8" pointer-events="none">';for(let k=0;k<n;k++){const a=k*2.4;h+=`<circle class="uap" style="animation-delay:-${k%7*.3}s" cx="${Math.cos(a)*(rx+k%3*5)}" cy="${Math.sin(a)*(ry+k%4*3)}" r="${2+k%3}"/>`}return h+'</g>'}
 function gambar(){
+  if(saji){piring();return}
   let h=defs+hias;
   if(aktif===null){
     h+=`<g fill="#8a5426"><rect x="-2" y="153" width="40" height="30" rx="13"/><rect x="322" y="153" width="40" height="30" rx="13"/></g><ellipse cx="180" cy="168" rx="158" ry="168" fill="#2b2320"/><ellipse cx="180" cy="168" rx="142" ry="152" fill="url(#minyak)" stroke="#6a574b" stroke-width="6"/><path d="M52 110Q78 52 140 32" stroke="#fff3c4" stroke-width="9" stroke-linecap="round" fill="none" opacity=".45"/>`;
     ayam.forEach(a=>{if(a.habis)return;const x=a.i%2?244:116,y=76+Math.floor(a.i/2)*92;
       h+=`<g transform="translate(${x} ${y})">${gelembung(14,40,31)}${tombol(`data-a="${a.i}"`,`Ayam ${a.i+1}, ${a.m<2?'balik':'angkat'}`,`<g class="isi">${potong(a.i,a.m)}</g>`)}</g>`});
   }else{
-    const t=[1,1.18,1.34,1.5][pukul];
-    h+=`<ellipse cx="180" cy="196" rx="160" ry="142" fill="#55504c"/><ellipse cx="180" cy="184" rx="138" ry="116" fill="url(#batu)" stroke="#a39c93" stroke-width="9"/>`;
-    for(let k=0;k<90;k++){const a=k*2.4,d=Math.sqrt(k/90);h+=`<circle cx="${180+Math.cos(a)*d*128}" cy="${184+Math.sin(a)*d*106}" r="${1+k%3*.7}" fill="${k%2?'#2f2b28':'#c9c2b8'}" opacity=".45"/>`}
-    h+=tombol('data-g="1"','Geprek ayam',`<g transform="translate(180 188) scale(${t*1.55} ${t*1.3})">${potong(aktif,2)}${pukul?'<path d="M-24-6l14 6-4 12M4-20l-2 14 16 8" stroke="#fff0bd" stroke-width="3" fill="none"/>':''}${pukul==3?sambal():''}</g>`);
-    h+=`<g transform="translate(262 100) rotate(40)" pointer-events="none"><g class="${pukul?'bam':''}"><rect x="-19" y="-80" width="38" height="125" rx="19" fill="#645d57" stroke="#3f3a36" stroke-width="3"/><ellipse cy="36" rx="30" ry="27" fill="#6f6861" stroke="#3f3a36" stroke-width="3"/></g></g>`;
+    h+=cobek();
   }
   h+='<g class="uap" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65" pointer-events="none"><path d="M140 40q-14-14 0-28M185 36q14-14 0-30M228 42q-12-12 0-26"/></g>';
   S.innerHTML=h;
   $('count').innerHTML=[0,1,2,3,4,5].map(k=>`<span style="opacity:${k<makan?1:.25}">🍗</span>`).join('')+` ${makan}/6`;
-  $('hint').textContent=aktif!==null?(pukul<3?`Ketuk untuk geprek (${pukul}/3)`:'Mantap, sambalnya nempel!'):ayam.some(a=>!a.habis&&a.m==2)?'Keemasan! Ketuk untuk diangkat ke cobek':'Ketuk tiap ayam untuk membaliknya';
+  $('hint').textContent=aktif!==null?(pukul<3?`Geprek yang semangat ya (${pukul}/3)`:'Nah, sambalnya nempel!'):ayam.some(a=>!a.habis&&a.m==2)?'Udah keemasan! Ketuk, angkat ke cobek':'Bantuin aku balik ayamnya, ketuk ya';
 }
 function kartu(html,cls,aksi){
   const c=$('card');c.className='card '+cls;c.innerHTML=html;$('veil').hidden=false;
-  if(!cls)c.insertAdjacentHTML('afterbegin',`<svg viewBox="-55 -42 110 84" style="height:110px;flex:none" aria-hidden="true">${potong(aktif,2)}${sambal()}</svg>`);
   const b=c.querySelector('button');b.onclick=()=>{$('veil').hidden=true;aksi()};b.focus({preventScroll:true});c.scrollTop=0;
 }
 function surat(){
-  kartu(`<h2>Geprek tengah malam ${UNTUK}</h2><p>Buat ${UNTUK},<br>${SURAT}</p><p style="text-align:right">— ${DARI}</p><button>Masak lagi</button>`,'letter',()=>{ayam.forEach(a=>{a.m=0;a.habis=false});makan=0;gambar()});
+  kartu(`<h2>Geprek tengah malam ${UNTUK}</h2><p>Hai ${UNTUK},<br>${SURAT}</p><p style="text-align:right">Sayang kamu,<br>${DARI} ♥</p><button>Masak lagi</button>`,'letter',()=>{ayam.forEach(a=>{a.m=0;a.habis=false});makan=0;saji=null;gambar()});
 }
 function aksi(el){
+  if(el.dataset.saji){surat();return}
+  if(el.dataset.p){saji.push(+el.dataset.p);gambar();S.querySelector('[role=button]').focus({preventScroll:true});return}
   if(el.dataset.a){
     const a=ayam[el.dataset.a];
     if(a.m<2){a.m++;gambar();const n=S.querySelector(`[data-a="${a.i}"]`);n.querySelector('.isi').classList.add('pop');n.focus({preventScroll:true})}
@@ -123,7 +159,7 @@ function aksi(el){
   }else if(pukul<3){
     pukul++;gambar();if(navigator.vibrate)navigator.vibrate(40);
     if(pukul<3){S.querySelector('[data-g]').focus({preventScroll:true});return}
-    setTimeout(()=>kartu(`<div>Pesan rahasia ${makan+1} dari 6</div><p>${PESAN[makan]}</p><button>${makan<5?'Nyam, lanjut':'Buka suratnya'}</button>`,'',()=>{ayam[aktif].habis=true;aktif=null;makan++;gambar();if(makan==6)surat()}),700);
+    setTimeout(()=>{ayam[aktif].habis=true;aktif=null;makan++;if(makan==6)saji=[];gambar();const n=S.querySelector('[role=button]');if(n)n.focus({preventScroll:true})},1100);
   }
 }
 S.addEventListener('click',e=>{const el=e.target.closest('[role=button]');if(el)aksi(el)});
